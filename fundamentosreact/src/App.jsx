@@ -6,9 +6,24 @@ import Footer from './components/footer'
 import ForAcademi  from './components/formularioAcademico';
 import FormExp  from './components/formularioExperiencia';
 import Vista from './components/vista';
-
+import Login from './components/login';
+import { cerrarSesion } from './services/api';
 
 function App() {
+
+  //estado de autentificar el usuario
+  const [usuario,setUsuario] = useState(()=>{
+    const guardado = localStorage.getItem(usuario);
+
+    return guardado ? JSON.parse(guardado): null;
+  });
+
+  const salir = ()=>{
+    cerrarSesion();
+    setUsuario(null);
+    setPaso(1);
+  }
+
   const[paso,setPaso] = useState(1);
   const [id,setId] = useState(null);
   const [id_experiencias,setId_experiencias] = useState(null);
@@ -170,6 +185,8 @@ function App() {
   <div className="interfaz-global">
       <Header />
       <main className="seccion-principal">
+        
+      
         <div className="contenedor">
     
           {

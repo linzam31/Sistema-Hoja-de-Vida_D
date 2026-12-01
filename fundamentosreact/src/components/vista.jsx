@@ -80,4 +80,4 @@ function Vista({ persona, anterior, confirmar }) {
     )
 }
 
-export default Vista 
+export default Vista;

@@ -1,5 +1,3 @@
-api.js
-//Direccion del backend (NodeJS)
 const API_URL = 'http://127.0.0.1:5000';
 
 export const obtenerToken = () => {
@@ -7,17 +5,18 @@ export const obtenerToken = () => {
 };
 
 export const apiRequest = async (endpoint, opciones = {}) => {
-    token = obtenerToken();
+    const token = obtenerToken();
 
     //Crear los encabezados para enviar la información al servidor
-    const heards = {
-        ...opciones.heards
+    const headers = {
+        ...opciones.headers
     };
+
     if (opciones.body) {
-        heards["Content-Type"] = "application/json";
+        headers["Content-Type"] = "application/json";
     }
     if (token) {
-        heards["Autorization"] = `Bearer ${token}`;
+        headers["Authorization"] = `Bearer ${token}`;
     }
 
     //Petición fecth a flask
@@ -28,7 +27,7 @@ export const apiRequest = async (endpoint, opciones = {}) => {
 
     //Verificar los errores en la conexión
     const datos = await respuesta.json();
-    if (!respuesta.ok){
+    if (!respuesta.ok) {
         throw new Error(datos.mensaje || "error en la petición");
     };
     return datos;
@@ -46,14 +45,14 @@ export const registro_usuario = (datos) => {
 
 //Inicio de sesión
 export const iniciarSesion = async (datos) => {
-    return apiRequest("/api/login",
-        {
-            method: "POST",
-            body: JSON.stringify(datos)
-        }
-    );
+
+    const respuesta = await apiRequest("/api/login", {
+        method: "POST",
+        body: JSON.stringify(datos)
+    });
+
     localStorage.setItem("token", respuesta.token);
-    localStorage.setItem("usario"), JSON.stringify(respuesta.usuario);
+    localStorage.setItem("usuario", JSON.stringify(respuesta.usuario));
 
     return respuesta;
 };

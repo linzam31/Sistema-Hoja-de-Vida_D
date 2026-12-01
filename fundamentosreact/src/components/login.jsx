@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { iniciarSesion } from "../services/api"
 
-function NavigatorLogin({ onlogin }) {
+function Login({ onlogin }) {
     // estado del formulario
     const [correo, setcorreo] = useState("");
     const [password, setpassword] = useState("");
@@ -12,12 +12,12 @@ function NavigatorLogin({ onlogin }) {
 
     //función para iniciar sesion
 
-    const majarLogin = async (e) => {
+    const manejarLogin = async (e) => {
 
         //evitar que el formulario recargue la página
         e.preventDefault();
         setError("")
-        setCargando(true)
+        setCargando(true);
 
         try {
             //enviar los datos a flask (api)
@@ -27,7 +27,7 @@ function NavigatorLogin({ onlogin }) {
             });
             onlogin(respuesta.usuario);
         } catch (error) {
-            setError(error.menssage);
+            setError(error.message);
         } finally {
             setCargando(false)
         };
@@ -36,11 +36,12 @@ function NavigatorLogin({ onlogin }) {
 
         <div className="login-container">
             <h2></h2>
-            <form action="">
-                <label htmlFor="">Correo electronico</label>
-                <input type="email" value="coreo" onChange={(e) => setcorreo(e.tarjet.value)} required />
-                <label htmlFor="">Contraseña</label>
-                <input type="password" value="password" onChange={(e) => setpassword(e.tarjet.value)} required />
+            <form onSubmit={manejarLogin}>
+                <label >Correo electronico</label>
+                <input type="email" value={correo} onChange={(e) => setcorreo(e.target.value)} required />
+                <label >Contraseña</label>
+                <input type="password" value={password} onChange={(e) => setpassword(e.target.value)} required />
+                {error && <div className="mensaje-error">{error}</div>}
                 <button type="submit" disabled={cargando}>
                     {cargando ? "validando..." : "ingresar"}</button>
             </form>
@@ -48,3 +49,4 @@ function NavigatorLogin({ onlogin }) {
     );
 }
 
+export default Login;

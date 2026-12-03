@@ -1,4 +1,4 @@
-function Vista({ persona, anterior, confirmar }) {
+function Vista({ persona, anterior, confirmar_registro }) {
     return(
         <div>
             <div className="titulos">
@@ -72,7 +72,7 @@ function Vista({ persona, anterior, confirmar }) {
                     <button type="button" className="button" onClick={anterior}>Anterior</button>
                 </div>
                 <div className="botones">
-                    <button type="button" className="button" onClick={confirmar}>Confirmar Registro</button>
+                    <button type="button" className="button" onClick={confirmar_registro}>Confirmar Registro</button>
                 </div>
             </div>
         </div> 

@@ -62,7 +62,12 @@ function App() {
 
   //conectar react con flask
   const confirmar_registro = async () => {
-
+    const id_usuario = usuario?.id || usuario?.usuario_id;
+    
+    if (!id_usuario) {
+      alert("No se pudo encontar el id")
+      return;
+    }
     try {
 
       const datos_basicos = {
@@ -76,7 +81,7 @@ function App() {
         jornada: persona.jornada
       };
 
-      const respuesta_basicos = await fetch("http://127.0.0.1:5000/api/registro-hoja-vida",
+      const respuesta_basicos = await fetch(`http://127.0.0.1:5000/api/registro-hoja-vida/${id_usuario}`,
         {
           method: "POST",
           headers: obtenerHeaders(),

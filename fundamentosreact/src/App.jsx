@@ -70,7 +70,6 @@ function App() {
       alert("No se pudo encontrar el ID")
       return;
     }
-
     try {
 
       const datos_basicos = {

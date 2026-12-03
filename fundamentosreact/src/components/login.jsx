@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { iniciarSesion } from "../services/api"
 
-function Login({ onlogin }) {
+function Login({ onlogin, alIrARegistro }) {
     // estado del formulario
     const [correo, setcorreo] = useState("");
     const [password, setpassword] = useState("");
@@ -35,16 +35,29 @@ function Login({ onlogin }) {
     return (
 
         <div className="login-container">
-            <h2></h2>
+            <h2>Iniciar Sesión</h2>
+
             <form onSubmit={manejarLogin}>
-                <label >Correo electronico</label>
-                <input type="email" value={correo} onChange={(e) => setcorreo(e.target.value)} required />
-                <label >Contraseña</label>
-                <input type="password" value={password} onChange={(e) => setpassword(e.target.value)} required />
+                
+                <div className="grupo">
+                    <label >Correo electronico</label>
+                    <input type="email" value={correo} onChange={(e) => setcorreo(e.target.value)} required />
+                </div>
+
+                <div className="grupo">
+                    <label >Contraseña</label>
+                    <input type="password" value={password} onChange={(e) => setpassword(e.target.value)} required />
+                </div>
+
                 {error && <div className="mensaje-error">{error}</div>}
                 <button type="submit" disabled={cargando}>
                     {cargando ? "validando..." : "ingresar"}</button>
             </form>
+            <div className="boton">
+                <button className="button" type="button" onClick={alIrARegistro}>
+                    Registrate aquí
+                </button>
+            </div>
         </div>
     );
 }

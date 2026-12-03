@@ -7,6 +7,7 @@ import ForAcademi from './components/formularioAcademico';
 import FormExp from './components/formularioExperiencia';
 import Vista from './components/vista';
 import Login from './components/login';
+import Registro from './components/registroUsuario';
 import { cerrarSesion } from './services/api';
 
 function App() {
@@ -59,9 +60,16 @@ function App() {
     };
   };
 
+  const [modoRegistro, setModoRegistro] = useState(false);
 
   //conectar react con flask
   const confirmar_registro = async () => {
+    const id_usuario = usuario?.id || usuario?.usuario_id;
+
+    if (!id_usuario){
+      alert("No se pudo encontrar el ID")
+      return;
+    }
 
     try {
 
@@ -76,7 +84,7 @@ function App() {
         jornada: persona.jornada
       };
 
-      const respuesta_basicos = await fetch("http://127.0.0.1:5000/api/registro-hoja-vida",
+      const respuesta_basicos = await fetch(`http://127.0.0.1:5000/api/registro-hoja-vida/${id_usuario}`,
         {
           method: "POST",
           headers: obtenerHeaders(),
@@ -186,7 +194,13 @@ function App() {
         <>
           <main className="seccion-principal">
             <div className="contenedor">
-              <Login onlogin={setUsuario} />
+              {modoRegistro? (
+                <Registro alVolverLogin={() => setModoRegistro(false)}/>
+              ) : (
+
+                <Login onlogin={setUsuario} alIrARegistro={() => setModoRegistro(true)} />
+              )}
+              
             </div>
           </main>
         </>
